@@ -1,0 +1,19 @@
+- name: Setup Personal computer
+  hosts: localhost
+  connection: local
+
+  vars:
+    hostname: fedora
+
+
+  tasks:
+  # - ansible.builtin.import_tasks: plays/flatpak.yml
+  # - ansible.builtin.import_tasks: plays/dns.yml
+    - ansible.builtin.import_tasks: plays/gnome.yml
+
+  handlers:
+    - name: Restart resolved
+      # DNS Setting
+      ansible.builtin.systemd_service:
+        name: systemd-resolved
+        state: restarted

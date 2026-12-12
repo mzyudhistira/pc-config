@@ -5,6 +5,7 @@
 
   vars:
     hostname: imac
+    dns_conf: "conf/dns_work.conf.j2"
 
   tasks:
   - ansible.builtin.import_tasks: plays/apt.yml
