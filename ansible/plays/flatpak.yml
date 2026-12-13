@@ -1,17 +1,13 @@
 ---
 # Setup Flatpak and install some packages
 - name: Install Flatpak
+  become: true
   ansible.builtin.package:
     name: flatpak
     state: present
 
-- name: Install GNOME Flatpak plugin
-  ansible.builtin.package:
-    name: gnome-software-plugin-flatpak
-    state: present
-  when: desktop_environment | default('gnome') == 'gnome'
-
 - name: Add Flathub repository
+  become: true
   community.general.flatpak_remote:
     name: flathub
     flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo

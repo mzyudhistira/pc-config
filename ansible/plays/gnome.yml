@@ -1,0 +1,95 @@
+---
+# Configuring Gnome Desktop
+- name: Install playbook requirements
+  become: true
+  ansible.builtin.package:
+    name: "{{ packages[ansible_distribution] }}"
+    state: present
+  vars:
+    packages:
+      Debian:
+        - python3-psutil
+        - dconf-cli
+        - dbus-daemon
+
+- name: Configuring Gnome extensions settings
+  vars:
+    extension_settings:
+      - ["vitals", "hot-sensors", "['_processor_usage_', '_memory_usage_']"]
+      - ["vitals", "position-in-panel", "0"]
+      - ["vitals", "show-gpu", "true"]
+
+      - ["caffeine", "cli-toggle", "true"]
+      - ["caffeine", "indicator-position-max", "2"]
+      - ["caffeine", "restore-state", "true"]
+      - ["caffeine", "show-indicator", "'never'"]
+      - ["caffeine", "show-timer", "true"]
+      - ["caffeine", "user-enabled", "true"]
+
+      - ["clipboard-indicator", "case-sensitive-search", "false"]
+      - ["clipboard-indicator", "clear-on-boot", "true"]
+      - ["clipboard-indicator", "disable-down-arrow", "true"]
+      - ["clipboard-indicator", "display-mode", "3"]
+      - ["clipboard-indicator", "excluded-apps", "['KeePassXC']"]
+      - ["clipboard-indicator", "history-size", "50"]
+      - ["clipboard-indicator", "move-item-first", "true"]
+      - ["clipboard-indicator", "next-history-clear", "-1"]
+      - ["clipboard-indicator", "notify-on-cycle", "false"]
+      - ["clipboard-indicator", "paste-button", "false"]
+      - ["clipboard-indicator", "pinned-on-bottom", "false"]
+      - ["clipboard-indicator", "preview-size", "20"]
+      - ["clipboard-indicator", "private-mode-binding", "['<Alt><Super>v']"]
+      - ["clipboard-indicator", "regex-search", "true"]
+      - ["clipboard-indicator", "strip-text", "true"]
+      - ["clipboard-indicator", "toggle-menu", "['<Super>v']"]
+      - ["clipboard-indicator", "topbar-preview-size", "5"]
+
+      - ["color-picker", "color-picker-shortcut", "['<Super>c']"]
+      - ["color-picker", "enable-shortcut", "true"]
+      - ["color-picker", "enable-systray", "false"]
+
+      - ["just-perfection", "accessibility-menu", "false"]
+      - ["just-perfection", "activities-button", "true"]
+      - ["just-perfection", "animation", "4"]
+      - ["just-perfection", "clock-menu", "true"]
+      - ["just-perfection", "keyboard-layout", "false"]
+      - ["just-perfection", "panel", "true"]
+      - ["just-perfection", "panel-in-overview", "true"]
+      - ["just-perfection", "power-icon", "true"]
+      - ["just-perfection", "quick-settings", "true"]
+      - ["just-perfection", "quick-settings-backlight", "true"]
+      - ["just-perfection", "quick-settings-dark-mode", "true"]
+      - ["just-perfection", "quick-settings-night-light", "true"]
+      - ["just-perfection", "search", "false"]
+      - ["just-perfection", "show-apps-button", "true"]
+      - ["just-perfection", "support-notifier-showed-version", "36"]
+      - ["just-perfection", "support-notifier-type", "0"]
+      - ["just-perfection", "weather", "true"]
+      - ["just-perfection", "window-maximized-on-create", "true"]
+      - ["just-perfection", "workspace-switcher-size", "12"]
+      - ["just-perfection", "workspaces-in-app-grid", "true"]
+      - ["just-perfection", "world-clock", "true"]
+
+      - ["simple-weather", "always-packaged-icons", "false"]
+      - ["simple-weather", "details-list", "['temp', 'windSpeedAndDir', 'gusts', 'pressure', 'feelsLike', 'humidity', 'uvIndex', 'precipitation']"]
+      - ["simple-weather", "high-contrast", "false"]
+      - ["simple-weather", "is-activated", "true"]
+      - ["simple-weather", "locations", "['{\"name\":\"Leuven\",\"lat\":50.879202,\"lon\":4.7011675}']"]
+      - ["simple-weather", "main-location-index", "int64 0"]
+      - ["simple-weather", "panel-box", "'right'"]
+      - ["simple-weather", "panel-offset", "-0.0"]
+      - ["simple-weather", "panel-priority", "int64 0"]
+      - ["simple-weather", "secondary-panel-detail", "''"]
+      - ["simple-weather", "show-panel-icon", "true"]
+      - ["simple-weather", "show-suntime", "false"]
+      - ["simple-weather", "show-suntime-as-countdown", "false"]
+      - ["simple-weather", "symbolic-icons-panel", "false"]
+      - ["simple-weather", "theme", "''"]
+      - ["simple-weather", "unit-preset", "'metric'"]
+
+  community.general.dconf:
+    key: "/org/gnome/shell/extensions/{{ item[0]  }}/{{ item[1] }}"
+    value: "{{ item[2] }}"
+
+  loop: "{{ extension_settings }}"
+

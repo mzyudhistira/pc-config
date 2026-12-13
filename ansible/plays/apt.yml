@@ -1,6 +1,7 @@
 ---
 # Install apt packages
 - name: Install APT packages
+  become: true
   ansible.builtin.apt:
     update_cache: true
     pkg:

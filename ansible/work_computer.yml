@@ -1,17 +1,16 @@
 - name: Setup Work computer
   hosts: localhost
   connection: local
-  become: true
 
   vars:
     hostname: imac
     dns_conf: "conf/dns_work.conf.j2"
 
   tasks:
-  - ansible.builtin.import_tasks: plays/apt.yml
-  - ansible.builtin.import_tasks: plays/flatpak.yml
-  - ansible.builtin.import_tasks: plays/dns.yml
-
+    - ansible.builtin.import_tasks: plays/apt.yml
+    - ansible.builtin.import_tasks: plays/gnome.yml
+    - ansible.builtin.import_tasks: plays/flatpak.yml
+    - ansible.builtin.import_tasks: plays/dns.yml
   handlers:
     - name: Restart resolved
       # DNS Setting
