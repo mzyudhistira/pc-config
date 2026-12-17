@@ -12,6 +12,36 @@
         - dconf-cli
         - dbus-daemon
 
+- name: Settings non-Gnome
+  vars:
+    settings:
+      - ["org/freedesktop/tracker/miner/files", "index-recursive-directories", "['&DOCUMENTS', '&MUSIC', '&PICTURES', '&VIDEOS', '&DOWNLOAD']"]
+      - ["org/gtk/gtk4/settings/color-chooser", "custom-colors", "[(0.75, 0.25, 0.25, 1.0), (0.5058823823928833, 0.63137257099151611, 0.75686275959014893, 0.10000000149011612), (0.84705883264541626, 0.87058824300765991, 0.91372549533843994, 0.10000000149011612), (0.50196081399917603, 0.50196081399917603, 1.0, 0.10000000149011612), (0.84705883264541626, 0.87058824300765991, 0.91372549533843994, 0.5), (0.50196081399917603, 0.50196081399917603, 1.0, 0.5), (0.18039216101169586, 0.20392158627510071, 0.25098040699958801, 1.0), (0.50196081399917603, 0.50196081399917603, 1.0, 1.0)]"]
+      - ["org/gtk/gtk4/settings/color-chooser", "selected-color", "(true, 0.92941176891326904, 0.20000000298023224, 0.23137255012989044, 1.0)"]
+      - ["org/gtk/gtk4/settings/file-chooser", "show-hidden", "false"]
+      - ["org/gtk/gtk4/settings/file-chooser", "sort-directories-first", "true"]
+      - ["org/gtk/settings/file-chooser", "clock-format", "'24h'"]
+      - ["org/gtk/settings/file-chooser", "date-format", "'regular'"]
+      - ["org/gtk/settings/file-chooser", "location-mode", "'path-bar'"]
+      - ["org/gtk/settings/file-chooser", "show-hidden", "true"]
+      - ["org/gtk/settings/file-chooser", "show-size-column", "true"]
+      - ["org/gtk/settings/file-chooser", "show-type-column", "true"]
+      - ["org/gtk/settings/file-chooser", "sidebar-width", "182"]
+      - ["org/gtk/settings/file-chooser", "sort-column", "'name'"]
+      - ["org/gtk/settings/file-chooser", "sort-directories-first", "false"]
+      - ["org/gtk/settings/file-chooser", "sort-order", "'ascending'"]
+      - ["org/gtk/settings/file-chooser", "type-format", "'category'"]
+      - ["org/gtk/settings/file-chooser", "window-position", "(0, 0)"]
+      - ["org/gtk/settings/file-chooser", "window-size", "(1920, 996)"]
+      - ["system/locale", "region", "'en_GB.UTF-8'"]
+      - ["system/proxy", "mode", "'none'"]
+
+  community.general.dconf:
+    key: "/org/gnome/{{ item[0] }}/{{ item[1] }}"
+    value: "{{ item[2] }}"
+
+  loop: "{{ settings }}"
+
 - name: Settings
   vars:
     settings:
@@ -82,6 +112,8 @@
 
       - ["system/location", "enabled", "false"]
       - ["tweaks", "show-extensions-notice", "false"]
+
+      - ["mutter", "dynamic-workspaces", "false"]
 
   community.general.dconf:
     key: "/org/gnome/{{ item[0] }}/{{ item[1] }}"
@@ -218,3 +250,75 @@
     value: "{{ item[2] }}"
 
   loop: "{{ keybinds }}"
+
+- name: Configure applications
+  vars:
+    settings:
+      - ["TextEditor", "discover-settings", "false"]
+      - ["TextEditor", "highlight-current-line", "true"]
+      - ["TextEditor", "restore-session", "false"]
+      - ["TextEditor", "show-line-numbers", "true"]
+      - ["TextEditor", "show-map", "false"]
+      - ["TextEditor", "show-right-margin", "false"]
+      - ["TextEditor", "style-scheme", "'Adwaita'"]
+      - ["TextEditor", "tab-width", "uint32 4"]
+
+      - ["calculator", "base", "10"]
+      - ["calculator", "button-mode", "'basic'"]
+      - ["calculator", "source-currency", "''"]
+      - ["calculator", "source-units", "'degree'"]
+      - ["calculator", "target-currency", "''"]
+      - ["calculator", "target-units", "'radian'"]
+      - ["calculator", "unit-category", "'angle'"]
+      - ["calculator", "window-maximized", "true"]
+      - ["calculator", "window-size", "(412, 684)"]
+
+      - ["calendar", "active-view", "'month'"]
+      - ["calendar", "window-maximized", "true"]
+      - ["calendar", "window-size", "(768, 600)"]
+
+      - ["clocks", "timers", "[{'duration': <900>, 'name': <''>}]"]
+      - ["clocks", "world-clocks", "[{'location': <(uint32 2, <('Brussels', 'EBBR', true, [(0.88837258926511375, 0.079121586939312094)], [(0.88720903061268674, 0.07563092843532343)])>)>}, {'location': <(uint32 2, <('Jakarta', 'WIII', true, [(-0.10675597839808398, 1.8613936472519526)], [(-0.10776437728000876, 1.8645255358749011)])>)>}]"]
+
+      - ["clocks/state/window", "maximized", "true"]
+      - ["clocks/state/window", "panel-id", "'timer'"]
+      - ["clocks/state/window", "size", "(440, 302)"]
+
+      - ["nautilus/preferences", "default-folder-viewer", "'icon-view'"]
+      - ["nautilus/preferences", "migrated-gtk-settings", "true"]
+      - ["nautilus/preferences", "search-filter-time-type", "'last_modified'"]
+
+      - ["nautilus/window-state", "initial-size", "(954, 1035)"]
+      - ["nautilus/window-state", "initial-size-file-chooser", "(890, 550)"]
+      - ["nautilus/window-state", "maximized", "true"]
+
+      - ["papers", "night-mode", "false"]
+
+      - ["papers/default", "annot-color", "'yellow'"]
+      - ["papers/default", "continuous", "true"]
+      - ["papers/default", "dual-page", "true"]
+      - ["papers/default", "dual-page-odd-left", "true"]
+      - ["papers/default", "enable-spellchecking", "true"]
+      - ["papers/default", "show-sidebar", "false"]
+      - ["papers/default", "sidebar-page", "'thumbnails'"]
+      - ["papers/default", "sizing-mode", "'fit-page'"]
+      - ["papers/default", "window-height", "913"]
+      - ["papers/default", "window-maximized", "true"]
+      - ["papers/default", "window-width", "1621"]
+      - ["papers/default", "zoom", "0.19627253348677953"]
+
+      - ["software", "check-timestamp", "int64 1781102145"]
+      - ["software", "download-updates", "false"]
+      - ["software", "download-updates-notify", "false"]
+      - ["software", "first-run", "false"]
+      - ["software", "flatpak-purge-timestamp", "int64 1790790802"]
+      - ["software", "install-timestamp", "int64 1783810449"]
+      - ["software", "packagekit-historical-updates-timestamp", "uint64 1783810449"]
+      - ["software", "security-timestamp", "int64 1762201921339332"]
+      - ["software", "update-notification-timestamp", "int64 1790780247"]
+
+  community.general.dconf:
+    key: "/org/gnome/{{ item[0] }}/{{ item[1] }}"
+    value: "{{ item[2] }}"
+
+  loop: "{{ settings }}"

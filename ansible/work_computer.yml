@@ -11,6 +11,7 @@
     - ansible.builtin.import_tasks: plays/gnome.yml
     - ansible.builtin.import_tasks: plays/flatpak.yml
     - ansible.builtin.import_tasks: plays/dns.yml
+
   handlers:
     - name: Restart resolved
       # DNS Setting
