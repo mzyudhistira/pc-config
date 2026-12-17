@@ -12,7 +12,84 @@
         - dconf-cli
         - dbus-daemon
 
-- name: Configuring Gnome extensions settings
+- name: Settings
+  vars:
+    settings:
+      - ["desktop/a11y", "always-show-universal-access-status", "false"]
+      - ["desktop/a11y/applications", "screen-magnifier-enabled", "false"]
+      - ["desktop/a11y/magnifier", "cross-hairs-length", "58"]
+      - ["desktop/a11y/magnifier", "mag-factor", "2.0"]
+      - ["desktop/applications/terminal", "exec", "'/usr/bin/kitty'"]
+      - ["desktop/break-reminders/eyesight", "play-sound", "true"]
+      - ["desktop/break-reminders/movement", "duration-seconds", "uint32 300"]
+      - ["desktop/break-reminders/movement", "interval-seconds", "uint32 1800"]
+      - ["desktop/break-reminders/movement", "play-sound", "true"]
+      - ["desktop/input-sources", "current", "uint32 0"]
+      - ["desktop/input-sources", "mru-sources", "[('xkb', 'us'), ('xkb', 'id+javanese')]"]
+      - ["desktop/input-sources", "sources", "[('xkb', 'us'), ('xkb', 'id+javanese')]"]
+      - ["desktop/input-sources", "xkb-options", "['compose:caps']"]
+      - ["desktop/interface", "accent-color", "'blue'"]
+      - ["desktop/interface", "clock-format", "'24h'"]
+      - ["desktop/interface", "color-scheme", "'default'"]
+      - ["desktop/interface", "enable-animations", "true"]
+      - ["desktop/interface", "enable-hot-corners", "false"]
+      - ["desktop/interface", "show-battery-percentage", "false"]
+      - ["desktop/interface", "text-scaling-factor", "1.1499999999999999"]
+      - ["desktop/interface", "toolkit-accessibility", "false"]
+      - ["desktop/media-handling", "autorun-never", "true"]
+      - ["desktop/peripherals/keyboard", "numlock-state", "true"]
+      - ["desktop/peripherals/mouse", "accel-profile", "'flat'"]
+      - ["desktop/peripherals/mouse", "speed", "1.0"]
+      - ["desktop/peripherals/touchpad", "send-events", "'enabled'"]
+      - ["desktop/peripherals/touchpad", "two-finger-scrolling-enabled", "true"]
+      - ["desktop/privacy", "old-files-age", "uint32 3"]
+      - ["desktop/privacy", "recent-files-max-age", "1"]
+      - ["desktop/privacy", "remove-old-temp-files", "true"]
+      - ["desktop/privacy", "remove-old-trash-files", "true"]
+      - ["desktop/privacy", "report-technical-problems", "false"]
+      - ["desktop/screen-time-limits", "daily-limit-seconds", "uint32 28800"]
+      - ["desktop/screensaver", "color-shading-type", "'solid'"]
+      - ["desktop/screensaver", "picture-options", "'zoom'"]
+      - ["desktop/screensaver", "picture-uri", "'file:///usr/share/desktop-base/futureprototype-theme/wallpaper/gnome-background.xml'"]
+      - ["desktop/screensaver", "primary-color", "'#ffffff'"]
+      - ["desktop/screensaver", "secondary-color", "'#000000'"]
+      - ["desktop/search-providers", "disable-external", "false"]
+      - ["desktop/search-providers", "disabled", "['org.gnome.Calendar.desktop', 'org.gnome.Boxes.desktop', 'org.gnome.Contacts.desktop', 'org.mozilla.firefox.desktop']"]
+      - ["desktop/search-providers", "sort-order", "['org.gnome.Nautilus.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.Characters.desktop', 'org.gnome.clocks.desktop', 'org.gnome.Software.desktop', 'org.mozilla.firefox.desktop', 'org.gnome.Calendar.desktop', 'org.gnome.Contacts.desktop', 'org.gnome.Boxes.desktop']"]
+      - ["desktop/wm/preferences", "num-workspaces", "6"]
+
+      - ["settings-daemon/plugins/color", "night-light-enabled", "true"]
+      - ["settings-daemon/plugins/color", "night-light-last-coordinates", "(51.035299999999999, 4.4832200000000002)"]
+      - ["settings-daemon/plugins/color", "night-light-schedule-automatic", "false"]
+      - ["settings-daemon/plugins/color", "night-light-schedule-from", "3.0"]
+      - ["settings-daemon/plugins/color", "night-light-schedule-to", "2.9833333333333334"]
+      - ["settings-daemon/plugins/color", "night-light-temperature", "uint32 4518"]
+      - ["settings-daemon/plugins/housekeeping", "donation-reminder-last-shown", "int64 1762295246031757"]
+
+      - ["shell", "command-history", "['gtk-launch kitty', 'activate-app kitty', 'activate-app']"]
+      - ["shell", "disable-user-extensions", "false"]
+      - ["shell", "disabled-extensions", "['background-logo@fedorahosted.org']"]
+      - ["shell", "enabled-extensions", "['gsconnect@andyholmes.github.io', 'caffeine@patapon.info', 'tweaks-system-menu@extensions.gnome-shell.fifi.org', 'Vitals@CoreCoding.com', 'color-picker@tuberry', 'clipboard-indicator@tudmotu.com', 'AlphabeticalAppGrid@stuarthayhurst', 'pomodoro@lsbcodes', 'simple-weather@romanlefler.com', 'just-perfection-desktop@just-perfection', 'blur-my-shell@aunetx']"]
+      - ["shell", "favorite-apps", "['kitty.desktop', 'org.gnome.Nautilus.desktop', 'io.gitlab.librewolf-community.desktop', 'md.obsidian.Obsidian.desktop', 'org.zotero.Zotero.desktop', 'org.onlyoffice.desktopeditors.desktop']"]
+      - ["shell", "last-selected-power-profile", "'power-saver'"]
+      - ["shell", "welcome-dialog-last-shown-version", "'49.1'"]
+      - ["shell", "welcome-dialog-last-shown-version", "'49.1'"]
+      - - "shell/world-clocks"
+        - "locations"
+        - >-
+          [<(uint32 2, <('Brussels', 'EBBR', true, [(0.88837258926511375, 0.079121586939312094)], [(0.88720903061268674, 0.07563092843532343)])>)>,
+          <(uint32 2, <('Jakarta', 'WIII', true, [(-0.10675597839808398, 1.8613936472519526)], [(-0.10776437728000876, 1.8645255358749011)])>)>]
+
+      - ["system/location", "enabled", "false"]
+      - ["tweaks", "show-extensions-notice", "false"]
+
+  community.general.dconf:
+    key: "/org/gnome/{{ item[0] }}/{{ item[1] }}"
+    value: "{{ item[2] }}"
+
+  loop: "{{ settings }}"
+
+- name: Configure extensions settings
   vars:
     extension_settings:
       - ["vitals", "hot-sensors", "['_processor_usage_', '_memory_usage_', '_temperature_processor_0_' ]"]
@@ -93,7 +170,7 @@
 
   loop: "{{ extension_settings }}"
 
-- name: Configure Gnome keybind
+- name: Configure keybinds
   vars:
     keybinds:
       - ["desktop/wm/keybindings", "close", "['<Super>x']"]
